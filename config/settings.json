@@ -1,0 +1,39 @@
+{
+  "project": {
+    "name": "YouTube AI Factory v2",
+    "version": "0.1.0"
+  },
+  "workspace": {
+    "root": "workspace",
+    "projects": "workspace/projects",
+    "artifacts": "workspace/artifacts"
+  },
+  "pipeline": {
+    "default_audience": "beginners",
+    "default_style": "faceless educational",
+    "target_duration_minutes": 8,
+    "ideas_per_run": 5
+  },
+  "models": {
+    "default_provider": "template",
+    "providers": {
+      "template": {
+        "enabled": true
+      },
+      "ollama": {
+        "enabled": false,
+        "model": "llama3.1",
+        "endpoint": "http://localhost:11434",
+        "timeout_seconds": 60,
+        "temperature": 0.7,
+        "num_ctx": 8192,
+        "num_predict": 1400
+      },
+      "openai": {
+        "enabled": false,
+        "model": "gpt-4.1-mini",
+        "api_key_env": "OPENAI_API_KEY"
+      }
+    }
+  }
+}
