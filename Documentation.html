@@ -1,0 +1,870 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>YouTube AI Factory v2 Documentation</title>
+<style>
+:root {
+  --bg: #f6f8fb;
+  --panel: #ffffff;
+  --ink: #172033;
+  --muted: #5b667a;
+  --line: #dce3ee;
+  --code-bg: #0f172a;
+  --code-ink: #e8eef8;
+  --research: #2563eb;
+  --idea: #16a34a;
+  --outline: #7c3aed;
+  --script: #db2777;
+  --critique: #ea580c;
+  --package: #0891b2;
+  --workflow: #4f46e5;
+  --tips: #ca8a04;
+  --next: #0f766e;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  line-height: 1.55;
+}
+main {
+  max-width: 1060px;
+  margin: 0 auto;
+  padding: 34px 18px 64px;
+}
+.hero {
+  background: #172033;
+  color: #ffffff;
+  padding: 30px;
+  border-radius: 12px;
+  margin-bottom: 18px;
+}
+.hero h1 {
+  margin: 0 0 8px;
+  font-size: clamp(30px, 4vw, 48px);
+  line-height: 1.05;
+}
+.hero p { color: #c9d4e5; margin: 0; }
+.section {
+  --accent: var(--workflow);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-left: 8px solid var(--accent);
+  border-radius: 10px;
+  padding: 24px 26px;
+  margin: 18px 0;
+  box-shadow: 0 8px 26px rgba(23, 32, 51, 0.06);
+}
+.section.research { --accent: var(--research); }
+.section.idea { --accent: var(--idea); }
+.section.outline { --accent: var(--outline); }
+.section.script { --accent: var(--script); }
+.section.critique { --accent: var(--critique); }
+.section.package { --accent: var(--package); }
+.section.workflow { --accent: var(--workflow); }
+.section.tips { --accent: var(--tips); }
+.section.next { --accent: var(--next); }
+h1, h2 {
+  margin: 0 0 14px;
+  letter-spacing: 0;
+}
+.section h1 {
+  color: var(--accent);
+  font-size: 28px;
+}
+.section h2 {
+  margin-top: 24px;
+  color: #26344f;
+  font-size: 19px;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 6px;
+}
+.block { margin: 12px 0; }
+pre {
+  margin: 0;
+  white-space: pre-wrap;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 14px;
+  color: var(--ink);
+}
+.command pre {
+  background: var(--code-bg);
+  color: var(--code-ink);
+  border-radius: 8px;
+  padding: 14px 16px;
+  overflow-x: auto;
+}
+.callout {
+  border: 1px solid color-mix(in srgb, var(--accent) 35%, var(--line));
+  background: color-mix(in srgb, var(--accent) 8%, #ffffff);
+  border-radius: 8px;
+  padding: 12px 14px;
+}
+.badge {
+  display: inline-block;
+  background: var(--accent);
+  color: #fff;
+  font-weight: 700;
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-size: 12px;
+  margin-bottom: 12px;
+}
+a { color: var(--accent); }
+@media (max-width: 700px) {
+  main { padding: 18px 12px 42px; }
+  .hero, .section { padding: 20px; }
+}
+</style>
+</head>
+<body>
+<main>
+<section class="hero">
+<h1>YouTube AI Factory v2 - Agent Workflow Documentation</h1>
+<p>Color-coded browser reference generated from Documentation.txt.</p>
+</section>
+<div class="block callout"><pre>Colored version:
+  Open Documentation.html in a browser for the color-coded section view.</pre></div>
+<div class="block"><pre>This project is a local-first YouTube content pipeline. The main goal is to
+turn a topic into a script-ready video package while allowing manual review
+between agents.</pre></div>
+<div class="block"><pre>The recommended workflow is:</pre></div>
+<div class="block"><pre>ResearchAgent
+  -&gt; research.json</pre></div>
+<div class="block"><pre>IdeaAgent
+  -&gt; ideas.json</pre></div>
+<div class="block"><pre>OutlineAgent
+  -&gt; outline.json
+  -&gt; script_blueprint.json</pre></div>
+<div class="block"><pre>ScriptAgent
+  -&gt; script.json
+  -&gt; script.md</pre></div>
+<div class="block"><pre>CritiqueAgent
+  -&gt; critique.json
+  -&gt; critique.md</pre></div>
+<div class="block"><pre>PackageAgent
+  -&gt; final project folder
+  -&gt; editing_brief.md
+  -&gt; project_manifest.json</pre></div>
+<section class="section workflow">
+<span class="badge">Workflow</span>
+<h1>Current Individual Agent Commands</h1>
+<div class="block"><pre>These agents can currently be run individually from the terminal:</pre></div>
+<div class="block"><pre>  research
+  ideas
+  outline</pre></div>
+<div class="block"><pre>These later stages currently run through the full pipeline:</pre></div>
+<div class="block"><pre>  script
+  critique
+  package</pre></div>
+<div class="block"><pre>The next good improvement is to make ScriptAgent individually runnable so the
+manual workflow can continue after OutlineAgent.</pre></div>
+</section>
+<section class="section research">
+<span class="badge">Research</span>
+<h1>1. ResearchAgent</h1>
+<h2>Purpose</h2>
+<div class="block"><pre>ResearchAgent investigates YouTube around your topic and creates the evidence
+base for the rest of the pipeline.</pre></div>
+<div class="block"><pre>It looks for:</pre></div>
+<div class="block"><pre>  - What types of videos exist around the topic
+  - Which videos are performing well
+  - Which videos outperform their channels
+  - Which title patterns are common
+  - Which angles may be overused
+  - Which comments reveal viewer pain
+  - Which content gaps may exist
+  - Which niche lane best fits the topic
+  - Which claims need fact-checking</pre></div>
+<h2>Input</h2>
+<div class="block"><pre>ResearchAgent takes:</pre></div>
+<div class="block"><pre>  - topic
+  - audience
+  - style
+  - manual research settings
+  - YouTube API data, if available</pre></div>
+<h2>Output</h2>
+<div class="block"><pre>ResearchAgent produces:</pre></div>
+<div class="block"><pre>  research.json</pre></div>
+<div class="block"><pre>Important fields inside research.json:</pre></div>
+<div class="block"><pre>  topic_profile
+    Cleaned topic information, display topic, detected intent, audience, and
+    manual steering choices.</pre></div>
+<div class="block"><pre>  youtube_market_stats
+    High-level YouTube evidence summary: total videos, median views, average
+    views per day, engagement, comment data, relevance score, and format stats.</pre></div>
+<div class="block"><pre>  youtube_insights
+    Compact idea-generation summary: strongest title patterns, breakout
+    examples, repeated title words/phrases, viewer pains, likely content gaps,
+    and recommended niche lanes.</pre></div>
+<div class="block"><pre>  recommended_niche_lanes
+    Scores your possible channel lanes:
+      - pov_life_as
+      - education
+      - goal_instruction
+      - review
+      - random</pre></div>
+<div class="block"><pre>  viewer_pains
+    Useful comments from viewers that reveal confusion, objections, concerns,
+    personal situations, or content requests.</pre></div>
+<div class="block"><pre>  viewer_pain_clusters
+    Grouped viewer pains by category, such as family responsibility,
+    healthcare, taxes, skepticism, or general pain.</pre></div>
+<div class="block"><pre>  content_gaps
+    Potential opportunities where demand exists but current coverage may be
+    weak, crowded, or missing a better promise.</pre></div>
+<div class="block"><pre>  title_patterns
+    Common packaging formats found in YouTube results, such as how-to,
+    numbered list, review, contrarian, beginner, or time-boxed.</pre></div>
+<div class="block"><pre>  breakout_videos
+    Videos with strong views, freshness, engagement, or breakout score.</pre></div>
+<div class="block"><pre>  script_worthy_videos
+    Videos that are more useful for script research, usually midform or
+    longform instead of pure Shorts.</pre></div>
+<div class="block"><pre>  fact_check_topics
+    Areas the script should verify before publishing, especially for finance,
+    health, legal, review, or factual claims.</pre></div>
+<h2>What It Passes To IdeaAgent</h2>
+<div class="block"><pre>ResearchAgent gives IdeaAgent the evidence needed to choose better ideas:</pre></div>
+<div class="block"><pre>  - YouTube demand
+  - audience pain
+  - search intent
+  - successful title patterns
+  - breakout examples
+  - content gaps
+  - recommended niche lane
+  - fact-check risk</pre></div>
+<h2>Run Example</h2>
+<div class="block command"><pre>python3 main.py research \
+  --topic &quot;Early Retirement&quot; \
+  --audience &quot;professionals in their 30s and 40s&quot; \
+  --research-source youtube \
+  --content-type scriptable \
+  --target-age adult \
+  --include-keyword &quot;early retirement&quot;</pre></div>
+<h2>Research Parameters</h2>
+<div class="block"><pre>--topic
+  Main subject of the video.</pre></div>
+<div class="block"><pre>  Example:
+    --topic &quot;Early Retirement&quot;</pre></div>
+<div class="block"><pre>--audience
+  The intended viewer.</pre></div>
+<div class="block"><pre>  Example:
+    --audience &quot;professionals in their 30s and 40s&quot;</pre></div>
+<div class="block"><pre>--style
+  The video/channel style.</pre></div>
+<div class="block"><pre>  Example:
+    --style &quot;faceless educational&quot;</pre></div>
+<div class="block"><pre>--research-source
+  Chooses how research is collected.</pre></div>
+<div class="block"><pre>  Options:
+    youtube
+      Use YouTube data. Best when your API key is working.</pre></div>
+<div class="block"><pre>    auto
+      Try YouTube if available. Fall back if unavailable.</pre></div>
+<div class="block"><pre>    offline
+      Do not request YouTube. Useful for testing the pipeline, but weaker for
+      real idea quality.</pre></div>
+<div class="block"><pre>--youtube-max-results
+  Max YouTube results to collect per search request.</pre></div>
+<div class="block"><pre>  Higher values can provide more evidence, but use more API quota.</pre></div>
+<div class="block"><pre>--youtube-comments-per-video
+  Number of comments to inspect per selected video.</pre></div>
+<div class="block"><pre>  More comments may reveal better viewer pain, but use more API quota.</pre></div>
+<div class="block"><pre>--manual-brief
+  Path to a JSON file that steers the research.</pre></div>
+<div class="block"><pre>  Example:
+    --manual-brief manual_research_brief.json</pre></div>
+<div class="block"><pre>--topic-context
+  Adds context for ambiguous topics.</pre></div>
+<div class="block"><pre>  Example:
+    --topic-context &quot;financial independence retire early FIRE&quot;</pre></div>
+<div class="block"><pre>--preferred-niche
+  Suggests which channel lane to prefer.</pre></div>
+<div class="block"><pre>  Options:
+    auto
+      Let the research decide.</pre></div>
+<div class="block"><pre>    pov_life_as
+      POV or day-in-the-life framing.</pre></div>
+<div class="block"><pre>    education
+      Explanation/teaching videos.</pre></div>
+<div class="block"><pre>    goal_instruction
+      How-to or step-by-step videos.</pre></div>
+<div class="block"><pre>    review
+      Product, service, comparison, or decision videos.</pre></div>
+<div class="block"><pre>    random
+      Curiosity, surprising facts, or unusual angles.</pre></div>
+<div class="block"><pre>--lock-preferred-niche
+  Strongly pushes ideas toward your chosen preferred niche.</pre></div>
+<div class="block"><pre>--no-lock-preferred-niche
+  Keeps the preferred niche as a soft bias only.</pre></div>
+<div class="block"><pre>--language
+  Options:
+    auto
+    english</pre></div>
+<div class="block"><pre>--content-type
+  Chooses what format of YouTube videos to analyze.</pre></div>
+<div class="block"><pre>  Options:
+    both
+      Analyze all formats.</pre></div>
+<div class="block"><pre>    shortform
+      Focus on Shorts-style videos.</pre></div>
+<div class="block"><pre>    midform
+      Focus on medium-length videos.</pre></div>
+<div class="block"><pre>    longform
+      Focus on longer videos.</pre></div>
+<div class="block"><pre>    scriptable
+      Best for your current goal. Prioritizes videos that can teach useful
+      script structure.</pre></div>
+<div class="block"><pre>--target-age
+  Audience age filter.</pre></div>
+<div class="block"><pre>  Options:
+    general
+    adult
+    teens
+    kids</pre></div>
+<div class="block"><pre>--avoid-kids-content
+  Filters out kid-focused videos unless the target age is kids.</pre></div>
+<div class="block"><pre>--allow-kids-content
+  Allows kid-focused videos.</pre></div>
+<div class="block"><pre>--include-keyword
+  Soft steering keyword. Can be used multiple times.</pre></div>
+<div class="block"><pre>  Example:
+    --include-keyword &quot;401k&quot;
+    --include-keyword &quot;Roth IRA&quot;</pre></div>
+<div class="block"><pre>--must-include-keyword
+  Harder keyword requirement. Use carefully because it can filter out useful
+  videos.</pre></div>
+<div class="block"><pre>--exclude-keyword
+  Soft keyword to avoid.</pre></div>
+<div class="block"><pre>--hard-exclude-keyword
+  Strong rejection keyword.</pre></div>
+<div class="block"><pre>  Example:
+    --hard-exclude-keyword &quot;podcast clips&quot;</pre></div>
+<div class="block"><pre>--seed-video
+  Force a specific YouTube video into the research.</pre></div>
+<div class="block"><pre>  Use this when you already know a video is relevant and want the agent to
+  consider it.</pre></div>
+<div class="block"><pre>--favor
+  Soft preference to favor during research.</pre></div>
+<div class="block"><pre>  Example:
+    --favor &quot;withdrawal strategy&quot;</pre></div>
+<div class="block"><pre>--avoid
+  Soft preference to avoid during research.</pre></div>
+</section>
+<section class="section idea">
+<span class="badge">Idea</span>
+<h1>2. IdeaAgent</h1>
+<h2>Purpose</h2>
+<div class="block"><pre>IdeaAgent turns research.json into ranked video ideas. It should not just make
+generic titles. It uses YouTube evidence, audience pain, title patterns, and
+content gaps to decide which idea is strongest.</pre></div>
+<h2>Input</h2>
+<div class="block"><pre>IdeaAgent takes:</pre></div>
+<div class="block"><pre>  research.json</pre></div>
+<h2>Output</h2>
+<div class="block"><pre>IdeaAgent produces:</pre></div>
+<div class="block"><pre>  ideas.json</pre></div>
+<div class="block"><pre>Important fields inside ideas.json:</pre></div>
+<div class="block"><pre>  ideas
+    Ranked list of final ideas.</pre></div>
+<div class="block"><pre>  selected_idea
+    The top-ranked idea.</pre></div>
+<div class="block"><pre>  score
+    Final score out of 100.</pre></div>
+<div class="block"><pre>  score_breakdown
+    Shows why the idea scored well or poorly.</pre></div>
+<div class="block"><pre>  matched_search_intent
+    Search intent connected to the idea.</pre></div>
+<div class="block"><pre>  audience_pain
+    Viewer pain the idea is trying to answer.</pre></div>
+<div class="block"><pre>  audience_pain_category
+    Broad category of the pain.</pre></div>
+<div class="block"><pre>  audience_pain_topic
+    More specific pain topic, such as family_responsibility or
+    freedom_from_work.</pre></div>
+<div class="block"><pre>  source_inspiration
+    The research signal that inspired the idea, such as a breakout video,
+    title pattern, content gap, or niche lane.</pre></div>
+<div class="block"><pre>  differentiation_note
+    Why this idea should not be a generic copy of existing videos.</pre></div>
+<div class="block"><pre>  evidence_strength
+    How strong the source evidence is.</pre></div>
+<div class="block"><pre>  alternate_titles
+    Other title options for the same idea.</pre></div>
+<div class="block"><pre>  why_this_ranked
+    Explanation of why the idea landed in its rank.</pre></div>
+<div class="block"><pre>  why_selected_idea
+    Top-level explanation of why the winning idea won.</pre></div>
+<h2>What It Passes To OutlineAgent</h2>
+<div class="block"><pre>IdeaAgent passes the selected idea&#x27;s:</pre></div>
+<div class="block"><pre>  - title
+  - angle
+  - core promise
+  - viewer payoff
+  - hook concept
+  - audience pain
+  - audience pain topic
+  - source inspiration
+  - differentiation note
+  - score breakdown</pre></div>
+<h2>Run Example</h2>
+<div class="block command"><pre>python3 main.py ideas \
+  --research workspace/agent_runs/.../research.json</pre></div>
+<h2>Idea Parameters</h2>
+<div class="block"><pre>--research
+  Path to the research.json file.</pre></div>
+<div class="block"><pre>--count
+  Number of final ideas to return.</pre></div>
+<div class="block"><pre>  Default:
+    Comes from config/settings.json.</pre></div>
+<div class="block"><pre>  Current default:
+    5</pre></div>
+<div class="block"><pre>--output
+  Where to save ideas.json.</pre></div>
+<h2>How IdeaAgent Scores Ideas</h2>
+<div class="block"><pre>Ideas are scored out of 100:</pre></div>
+<div class="block"><pre>  YouTube demand: 35
+    Is there evidence people want this topic or format?</pre></div>
+<div class="block"><pre>  Audience fit: 20
+    Does it match the target viewer and their pain?</pre></div>
+<div class="block"><pre>  Differentiation/gap: 15
+    Is there a gap or fresh angle?</pre></div>
+<div class="block"><pre>  Packaging strength: 15
+    Is the title/hook clear and clickable?</pre></div>
+<div class="block"><pre>  Feasibility: 10
+    Can this realistically become a good script?</pre></div>
+<div class="block"><pre>  Freshness/evidence quality: 5
+    Is the evidence recent, strong, or YouTube-backed?</pre></div>
+</section>
+<section class="section outline">
+<span class="badge">Outline</span>
+<h1>3. OutlineAgent</h1>
+<h2>Purpose</h2>
+<div class="block"><pre>OutlineAgent turns a selected idea into a script structure. It does not write
+the full script. It creates the plan that ScriptAgent should follow.</pre></div>
+<h2>Input</h2>
+<div class="block"><pre>OutlineAgent takes:</pre></div>
+<div class="block"><pre>  - research.json
+  - ideas.json
+  - selected idea rank
+  - target duration</pre></div>
+<h2>Output</h2>
+<div class="block"><pre>OutlineAgent produces:</pre></div>
+<div class="block"><pre>  outline.json
+  script_blueprint.json</pre></div>
+<div class="block"><pre>Important fields inside outline.json:</pre></div>
+<div class="block"><pre>  title
+    Title of the selected idea.</pre></div>
+<div class="block"><pre>  topic
+    Original topic.</pre></div>
+<div class="block"><pre>  audience
+    Target viewer.</pre></div>
+<div class="block"><pre>  angle
+    Idea angle, such as simple operating system, beginner mistakes,
+    review comparison, or curiosity gap.</pre></div>
+<div class="block"><pre>  core_promise
+    What the video promises to deliver.</pre></div>
+<div class="block"><pre>  viewer_payoff
+    What the viewer should get by the end.</pre></div>
+<div class="block"><pre>  hook_concept
+    The opening idea from IdeaAgent.</pre></div>
+<div class="block"><pre>  target_duration_minutes
+    Desired video length.</pre></div>
+<div class="block"><pre>  retention_strategy
+    Notes for keeping viewers engaged.</pre></div>
+<div class="block"><pre>  selected_idea
+    Summary of the chosen idea and its evidence.</pre></div>
+<div class="block"><pre>  script_blueprint
+    The main writing brief for ScriptAgent.</pre></div>
+<div class="block"><pre>  sections
+    The actual video structure.</pre></div>
+<h2>Outline Sections</h2>
+<div class="block"><pre>OutlineAgent currently creates five sections:</pre></div>
+<div class="block"><pre>  Hook
+    Creates tension and promises a practical payoff.</pre></div>
+<div class="block"><pre>  Problem
+    Shows why the viewer&#x27;s current approach fails.</pre></div>
+<div class="block"><pre>  Framework
+    Teaches the core system or main idea.</pre></div>
+<div class="block"><pre>  Example
+    Makes the framework concrete.</pre></div>
+<div class="block"><pre>  Action Plan
+    Gives the viewer a next step.</pre></div>
+<div class="block"><pre>Important fields inside script_blueprint.json:</pre></div>
+<div class="block"><pre>  format
+    Usually faceless_voiceover_script.</pre></div>
+<div class="block"><pre>  target_words
+    Approximate word count based on target duration.</pre></div>
+<div class="block"><pre>  target_duration_seconds
+    Target video length in seconds.</pre></div>
+<div class="block"><pre>  topic_subject
+    Clean display topic.</pre></div>
+<div class="block"><pre>  audience
+    Target viewer.</pre></div>
+<div class="block"><pre>  viewer_problem
+    Viewer pain that the script should address.</pre></div>
+<div class="block"><pre>  matched_search_intent
+    Search intent the script should satisfy.</pre></div>
+<div class="block"><pre>  central_question
+    Main question the video answers.</pre></div>
+<div class="block"><pre>  thesis
+    Main argument or point of view.</pre></div>
+<div class="block"><pre>  hook_angle
+    The opening direction.</pre></div>
+<div class="block"><pre>  emotional_tension
+    The emotional reason the viewer should care.</pre></div>
+<div class="block"><pre>  proof_points
+    Research-backed points or examples to use.</pre></div>
+<div class="block"><pre>  examples_to_use
+    Suggested examples for the script.</pre></div>
+<div class="block"><pre>  claims_to_verify
+    Fact-check warnings from ResearchAgent.</pre></div>
+<div class="block"><pre>  visual_strategy
+    Guidance for background footage and on-screen visuals.</pre></div>
+<div class="block"><pre>  segment_targets
+    Section-by-section targets for duration, words, beats, b-roll, and visual
+    keywords.</pre></div>
+<h2>What It Passes To ScriptAgent</h2>
+<div class="block"><pre>OutlineAgent passes:</pre></div>
+<div class="block"><pre>  - title
+  - audience
+  - topic
+  - angle
+  - target duration
+  - section beats
+  - target words
+  - central question
+  - thesis
+  - viewer problem
+  - proof points
+  - visual strategy
+  - claims to verify</pre></div>
+<h2>Run Example</h2>
+<div class="block command"><pre>python3 main.py outline \
+  --research workspace/agent_runs/.../research.json \
+  --ideas workspace/agent_runs/.../ideas.json \
+  --idea-rank 1</pre></div>
+<h2>Outline Parameters</h2>
+<div class="block"><pre>--research
+  Path to research.json.</pre></div>
+<div class="block"><pre>--ideas
+  Path to ideas.json.</pre></div>
+<div class="block"><pre>--idea-rank
+  Which ranked idea to outline.</pre></div>
+<div class="block"><pre>  Examples:
+    --idea-rank 1
+    --idea-rank 2
+    --idea-rank 3</pre></div>
+<div class="block"><pre>--target-duration
+  Target video duration in minutes.</pre></div>
+<div class="block"><pre>  Example:
+    --target-duration 8</pre></div>
+<div class="block"><pre>--output
+  Where to save outline.json.</pre></div>
+<div class="block"><pre>--blueprint-output
+  Where to save script_blueprint.json.</pre></div>
+</section>
+<section class="section script">
+<span class="badge">Script</span>
+<h1>4. ScriptAgent</h1>
+<h2>Purpose</h2>
+<div class="block"><pre>ScriptAgent writes the actual spoken script from the outline.</pre></div>
+<div class="block"><pre>For your project, this is one of the most important agents because your main
+content will rely on the narration, while random/background videos support the
+visual layer.</pre></div>
+<h2>Input</h2>
+<div class="block"><pre>ScriptAgent takes:</pre></div>
+<div class="block"><pre>  - outline.json
+  - script_blueprint inside outline.json
+  - tone
+  - LLM settings if enabled</pre></div>
+<h2>Output</h2>
+<div class="block"><pre>ScriptAgent produces:</pre></div>
+<div class="block"><pre>  script.json
+  script.md</pre></div>
+<div class="block"><pre>Important fields inside script.json:</pre></div>
+<div class="block"><pre>  title
+    Script title.</pre></div>
+<div class="block"><pre>  topic
+    Topic being scripted.</pre></div>
+<div class="block"><pre>  natural_topic
+    More natural wording of the topic.</pre></div>
+<div class="block"><pre>  audience
+    Target viewer.</pre></div>
+<div class="block"><pre>  tone
+    Writing tone.</pre></div>
+<div class="block"><pre>  content
+    Full script text.</pre></div>
+<div class="block"><pre>  segments
+    Script broken into sections.</pre></div>
+<div class="block"><pre>  word_count
+    Total words.</pre></div>
+<div class="block"><pre>  estimated_duration_seconds
+    Estimated spoken duration.</pre></div>
+<div class="block"><pre>  target_word_count
+    Intended word count from the outline.</pre></div>
+<div class="block"><pre>  script_blueprint_summary
+    Central question, thesis, viewer problem, and viewer payoff.</pre></div>
+<div class="block"><pre>  draft_source
+    Whether the script came from an LLM or the deterministic template.</pre></div>
+<div class="block"><pre>  production_notes
+    Notes for voice style, fact-checking, and editing.</pre></div>
+<h2>How ScriptAgent Works</h2>
+<div class="block"><pre>If an LLM provider is enabled:</pre></div>
+<div class="block"><pre>  ScriptAgent sends the outline to the model and asks for a narration-ready
+  script.</pre></div>
+<div class="block"><pre>If no LLM provider is enabled:</pre></div>
+<div class="block"><pre>  ScriptAgent uses deterministic template sections:
+    - Hook
+    - Problem
+    - Framework
+    - Example
+    - Action Plan</pre></div>
+<h2>Current Script Options</h2>
+<div class="block"><pre>ScriptAgent does not yet have its own standalone command. These options are
+currently available through the full run command:</pre></div>
+<div class="block"><pre>--tone
+  Controls writing style.</pre></div>
+<div class="block"><pre>  Example:
+    --tone &quot;clear, direct, practical&quot;</pre></div>
+<div class="block"><pre>--provider
+  LLM provider.</pre></div>
+<div class="block"><pre>  Options:
+    template
+    ollama</pre></div>
+<div class="block"><pre>--model
+  Model name for the selected provider.</pre></div>
+<div class="block"><pre>--llm-timeout
+  How long to wait for LLM generation before falling back.</pre></div>
+</section>
+<section class="section critique">
+<span class="badge">Critique</span>
+<h1>5. CritiqueAgent</h1>
+<h2>Purpose</h2>
+<div class="block"><pre>CritiqueAgent scores the script and tells you what to fix before recording or
+editing.</pre></div>
+<h2>Input</h2>
+<div class="block"><pre>CritiqueAgent takes:</pre></div>
+<div class="block"><pre>  - script.json
+  - outline.json</pre></div>
+<h2>Output</h2>
+<div class="block"><pre>CritiqueAgent produces:</pre></div>
+<div class="block"><pre>  critique.json
+  critique.md</pre></div>
+<h2>Scoring Rubric</h2>
+<div class="block"><pre>The script is scored out of 100:</pre></div>
+<div class="block"><pre>  hook_strength: 20
+    Does the opening create tension and a reason to keep watching?</pre></div>
+<div class="block"><pre>  clarity: 10
+    Is the script easy to understand?</pre></div>
+<div class="block"><pre>  specificity: 15
+    Does it include concrete examples, numbers, and specific language?</pre></div>
+<div class="block"><pre>  retention_flow: 15
+    Does the script progress naturally and hold attention?</pre></div>
+<div class="block"><pre>  duration_depth: 10
+    Is the script long/deep enough for the target duration?</pre></div>
+<div class="block"><pre>  audience_fit: 10
+    Does it speak to the intended viewer?</pre></div>
+<div class="block"><pre>  actionability: 10
+    Does it give practical next steps?</pre></div>
+<div class="block"><pre>  credibility: 5
+    Does it avoid hype, exaggeration, or risky claims?</pre></div>
+<div class="block"><pre>  cta_quality: 5
+    Is the call to action present and natural?</pre></div>
+<div class="block"><pre>Important fields inside critique.json:</pre></div>
+<div class="block"><pre>  score
+    Final score out of 100.</pre></div>
+<div class="block"><pre>  category_scores
+    Score and explanation for each rubric category.</pre></div>
+<div class="block"><pre>  diagnostics
+    Word count, sentence count, examples, vague phrases, segment counts.</pre></div>
+<div class="block"><pre>  issues
+    Problems found in the script.</pre></div>
+<div class="block"><pre>  rewrite_brief
+    Specific fixes to make before publishing.</pre></div>
+<h2>What It Passes To PackageAgent</h2>
+<div class="block"><pre>CritiqueAgent passes:</pre></div>
+<div class="block"><pre>  - score
+  - issues
+  - diagnostics
+  - rewrite brief</pre></div>
+</section>
+<section class="section package">
+<span class="badge">Package</span>
+<h1>6. PackageAgent</h1>
+<h2>Purpose</h2>
+<div class="block"><pre>PackageAgent saves everything into a final project folder that is easier to
+review and edit.</pre></div>
+<h2>Input</h2>
+<div class="block"><pre>PackageAgent takes:</pre></div>
+<div class="block"><pre>  - research
+  - ideas
+  - outline
+  - script
+  - critique</pre></div>
+<h2>Output</h2>
+<div class="block"><pre>PackageAgent creates:</pre></div>
+<div class="block"><pre>  workspace/projects/&lt;timestamp&gt;_&lt;topic&gt;/</pre></div>
+<div class="block"><pre>Inside the project folder:</pre></div>
+<div class="block"><pre>  artifacts/research.json
+  artifacts/ideas.json
+  artifacts/outline.json
+  artifacts/script_blueprint.json
+  artifacts/script.json
+  artifacts/critique.json</pre></div>
+<div class="block"><pre>  docs/script.md
+  docs/critique.md
+  docs/editing_brief.md</pre></div>
+<div class="block"><pre>  project_manifest.json</pre></div>
+<h2>Important Files</h2>
+<div class="block"><pre>docs/script.md
+  Human-readable script.</pre></div>
+<div class="block"><pre>docs/critique.md
+  Human-readable critique and rewrite notes.</pre></div>
+<div class="block"><pre>docs/editing_brief.md
+  Visual and editing guidance.</pre></div>
+<div class="block"><pre>project_manifest.json
+  Summary of the generated package and where each file is.</pre></div>
+</section>
+<section class="section workflow">
+<span class="badge">Workflow</span>
+<h1>Full Pipeline Command</h1>
+<div class="block"><pre>You can run the whole pipeline at once:</pre></div>
+<div class="block command"><pre>python3 main.py run \
+  --topic &quot;Early Retirement&quot; \
+  --audience &quot;professionals in their 30s and 40s&quot; \
+  --research-source youtube \
+  --content-type scriptable</pre></div>
+<div class="block"><pre>This runs:</pre></div>
+<div class="block"><pre>  ResearchAgent
+  IdeaAgent
+  OutlineAgent
+  ScriptAgent
+  CritiqueAgent
+  PackageAgent</pre></div>
+<div class="block"><pre>The full run is useful when you want a quick draft. The manual workflow is
+better when you want control.</pre></div>
+</section>
+<section class="section workflow">
+<span class="badge">Workflow</span>
+<h1>Recommended Manual Workflow</h1>
+<h2>Step 1: Run ResearchAgent</h2>
+<div class="block command"><pre>python3 main.py research \
+  --topic &quot;Early Retirement&quot; \
+  --audience &quot;professionals in their 30s and 40s&quot; \
+  --research-source youtube \
+  --content-type scriptable \
+  --target-age adult \
+  --include-keyword &quot;early retirement&quot;</pre></div>
+<div class="block"><pre>Review:</pre></div>
+<div class="block"><pre>  research.json</pre></div>
+<div class="block"><pre>Look at:</pre></div>
+<div class="block"><pre>  - recommended_niche_lanes
+  - viewer_pains
+  - viewer_pain_clusters
+  - content_gaps
+  - breakout_videos
+  - youtube_insights
+  - fact_check_topics</pre></div>
+<h2>Step 2: Run IdeaAgent</h2>
+<div class="block command"><pre>python3 main.py ideas \
+  --research path/to/research.json</pre></div>
+<div class="block"><pre>Review:</pre></div>
+<div class="block"><pre>  ideas.json</pre></div>
+<div class="block"><pre>Look at:</pre></div>
+<div class="block"><pre>  - selected_idea
+  - score_breakdown
+  - source_inspiration
+  - audience_pain_topic
+  - differentiation_note
+  - alternate_titles
+  - why_selected_idea</pre></div>
+<h2>Step 3: Run OutlineAgent</h2>
+<div class="block command"><pre>python3 main.py outline \
+  --research path/to/research.json \
+  --ideas path/to/ideas.json \
+  --idea-rank 1</pre></div>
+<div class="block"><pre>Review:</pre></div>
+<div class="block"><pre>  outline.json
+  script_blueprint.json</pre></div>
+<div class="block"><pre>Look at:</pre></div>
+<div class="block"><pre>  - sections
+  - retention_strategy
+  - central_question
+  - thesis
+  - viewer_problem
+  - proof_points
+  - claims_to_verify
+  - segment_targets</pre></div>
+</section>
+<section class="section tips">
+<span class="badge">Tips</span>
+<h1>Manual Review Tips</h1>
+<h2>ResearchAgent Review Tips</h2>
+<div class="block"><pre>Check whether the videos are actually relevant to your topic.</pre></div>
+<div class="block"><pre>If research is too broad:</pre></div>
+<div class="block"><pre>  - Add --topic-context
+  - Add --include-keyword
+  - Add --must-include-keyword
+  - Add --hard-exclude-keyword
+  - Use --content-type scriptable</pre></div>
+<div class="block"><pre>If comments are bad:</pre></div>
+<div class="block"><pre>  - Increase --youtube-comments-per-video
+  - Add seed videos from channels you trust
+  - Manually edit viewer_pains in research.json</pre></div>
+<div class="block"><pre>If the niche lane is wrong:</pre></div>
+<div class="block"><pre>  - Use --preferred-niche
+  - Use --lock-preferred-niche if you are sure</pre></div>
+<h2>IdeaAgent Review Tips</h2>
+<div class="block"><pre>Do not only look at the title. Check why the idea won.</pre></div>
+<div class="block"><pre>Good signs:</pre></div>
+<div class="block"><pre>  - Strong score_breakdown
+  - Clear audience pain
+  - Real source_inspiration
+  - Specific differentiation_note
+  - Good alternate_titles</pre></div>
+<div class="block"><pre>Bad signs:</pre></div>
+<div class="block"><pre>  - Generic title
+  - Weak or unrelated audience_pain
+  - Source inspiration is thin
+  - Idea does not match your channel direction</pre></div>
+<div class="block"><pre>You can manually edit ideas.json before running OutlineAgent.</pre></div>
+<h2>OutlineAgent Review Tips</h2>
+<div class="block"><pre>Check whether the outline feels like a real video, not just generic sections.</pre></div>
+<div class="block"><pre>Good signs:</pre></div>
+<div class="block"><pre>  - Hook has tension
+  - Problem matches the viewer pain
+  - Framework is specific enough to script
+  - Example makes the idea concrete
+  - Action Plan gives the viewer a next step</pre></div>
+<div class="block"><pre>Bad signs:</pre></div>
+<div class="block"><pre>  - Hook is too generic
+  - Framework does not match the selected idea
+  - Proof points do not use research
+  - Claims to verify are ignored</pre></div>
+</section>
+<section class="section next">
+<span class="badge">Next</span>
+<h1>Current Best Next Development Step</h1>
+<div class="block callout"><pre>The next best project improvement is:</pre></div>
+<div class="block"><pre>  Make ScriptAgent individually runnable.</pre></div>
+<div class="block"><pre>Desired command:</pre></div>
+<div class="block command"><pre>python3 main.py script \
+  --outline path/to/outline.json \
+  --tone &quot;clear, direct, practical&quot;</pre></div>
+<div class="block"><pre>That would allow the full manual workflow to become:</pre></div>
+<div class="block"><pre>  research
+  ideas
+  outline
+  script
+  critique
+  package</pre></div>
+</section>
+</main>
+</body>
+</html>
