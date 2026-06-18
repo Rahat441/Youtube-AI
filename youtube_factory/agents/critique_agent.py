@@ -63,6 +63,14 @@ class CritiqueAgent:
                 "sentence_count": sentence_count(content),
                 "example_markers": examples,
                 "vague_phrase_hits": vague_hits,
+                "segment_count": len(script.get("segments", [])),
+                "segment_word_counts": [
+                    {
+                        "name": segment.get("name", ""),
+                        "word_count": segment.get("word_count", word_count(segment.get("voiceover", ""))),
+                    }
+                    for segment in script.get("segments", [])
+                ],
             },
             "issues": issues,
             "rewrite_brief": [issue["fix"] for issue in issues if issue["severity"] in {"high", "medium"}],
@@ -71,9 +79,16 @@ class CritiqueAgent:
     def _hook_score(self, hook: str) -> dict:
         score = 10
         lowered = hook.lower()
-        if "backwards" in lowered or "wrong" in lowered or "mistake" in lowered:
+        if (
+            "backwards" in lowered
+            or "wrong" in lowered
+            or "mistake" in lowered
+            or "wrong direction" in lowered
+            or "popular belief" in lowered
+            or "first 30 days" in lowered
+        ):
             score += 4
-        if "system" in lowered or "show you" in lowered:
+        if "system" in lowered or "show you" in lowered or "clear first move" in lowered:
             score += 3
         if "you" in lowered or "your" in lowered:
             score += 2
@@ -105,7 +120,7 @@ class CritiqueAgent:
             score += 2
         if "let me make this concrete" in lowered:
             score += 2
-        if "24-hour assignment" in lowered:
+        if "24-hour assignment" in lowered or "seven-day assignment" in lowered:
             score += 2
         if len(outline.get("sections", [])) >= 4:
             score += 1
@@ -144,9 +159,9 @@ class CritiqueAgent:
         score = 5
         if "step one" in lowered and "step two" in lowered:
             score += 2
-        if "assignment" in lowered:
+        if "assignment" in lowered or "week one" in lowered:
             score += 2
-        if "write down" in lowered:
+        if "write down" in lowered or "pick one small problem" in lowered:
             score += 1
         return self._entry(min(score, 10), "Rewards concrete steps the viewer can do after watching.")
 

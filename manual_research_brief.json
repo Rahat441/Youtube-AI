@@ -1,0 +1,13 @@
+{
+  "topic_context": "financial independence retire early FIRE retirement planning for professionals",
+  "preferred_niche": "goal_instruction",
+  "lock_preferred_niche": false,
+  "language": "english",
+  "content_type": "scriptable",
+  "target_age": "adult",
+  "avoid_kids_content": true,
+  "include_keywords": ["early retirement"],
+  "favor": ["401k", "Roth IRA", "withdrawal strategy", "investment strategy"],
+  "hard_exclude_keywords": ["reaction", "podcast clips"],
+  "fact_check_strictness": "high"
+}

@@ -30,6 +30,7 @@ class PackageAgent:
         write_json(artifacts_dir / "research.json", research)
         write_json(artifacts_dir / "ideas.json", ideas)
         write_json(artifacts_dir / "outline.json", outline)
+        write_json(artifacts_dir / "script_blueprint.json", outline.get("script_blueprint", {}))
         write_json(artifacts_dir / "script.json", script)
         write_json(artifacts_dir / "critique.json", critique)
 
@@ -49,6 +50,7 @@ class PackageAgent:
                 "research": "artifacts/research.json",
                 "ideas": "artifacts/ideas.json",
                 "outline": "artifacts/outline.json",
+                "script_blueprint": "artifacts/script_blueprint.json",
                 "script_json": "artifacts/script.json",
                 "critique_json": "artifacts/critique.json",
                 "script": "docs/script.md",
@@ -65,14 +67,30 @@ class PackageAgent:
         return manifest
 
     def _script_markdown(self, script: dict) -> str:
+        segment_blocks = []
+        for segment in script.get("segments", []):
+            segment_blocks.append(
+                f"## {segment['name']}\n\n"
+                f"Purpose: {segment['purpose']}\n\n"
+                f"Target words: {segment.get('target_words', '')}\n\n"
+                f"Actual words: {segment.get('word_count', '')}\n\n"
+                f"On-screen text: {segment.get('on_screen_text', '')}\n\n"
+                f"Visual keywords: {', '.join(segment.get('visual_keywords', []))}\n\n"
+                f"{segment['voiceover']}\n"
+            )
+        script_body = "\n".join(segment_blocks) if segment_blocks else script["content"]
         return (
             f"# {script['title']}\n\n"
             f"Topic: {script['topic']}\n\n"
             f"Audience: {script['audience']}\n\n"
             f"Word count: {script['word_count']}\n\n"
+            f"Target word count: {script.get('target_word_count', '')}\n\n"
             f"Estimated duration: {script['estimated_duration_seconds']} seconds\n\n"
+            "## Blueprint Summary\n\n"
+            f"Central question: {script.get('script_blueprint_summary', {}).get('central_question', '')}\n\n"
+            f"Thesis: {script.get('script_blueprint_summary', {}).get('thesis', '')}\n\n"
             "## Script\n\n"
-            f"{script['content']}\n"
+            f"{script_body}\n"
         )
 
     def _critique_markdown(self, critique: dict) -> str:
@@ -105,12 +123,25 @@ class PackageAgent:
                 f"B-roll:\n{bullet_list(section['b_roll'])}\n"
             )
 
+        script_segment_lines = []
+        for segment in script.get("segments", []):
+            script_segment_lines.append(
+                f"## {segment['name']}\n\n"
+                f"On-screen text: {segment.get('on_screen_text', '')}\n\n"
+                f"Visual keywords:\n{bullet_list(segment.get('visual_keywords', []))}\n\n"
+                f"B-roll:\n{bullet_list(segment.get('b_roll', []))}\n"
+            )
+
         return (
             f"# Editing Brief\n\n"
             f"Title: {script['title']}\n\n"
             f"Critique score: {critique['score']}/100\n\n"
+            "## Script-First Rule\n\n"
+            "The voiceover carries the video. Background clips should support pacing and emotion without adding new claims.\n\n"
             "## Retention Strategy\n\n"
             f"{bullet_list(outline['retention_strategy'])}\n\n"
+            "## Script Segment Visual Plan\n\n"
+            f"{chr(10).join(script_segment_lines)}\n\n"
+            "## Outline Beats\n\n"
             f"{chr(10).join(section_lines)}"
         )
-

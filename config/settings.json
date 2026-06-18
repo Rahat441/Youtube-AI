@@ -12,7 +12,28 @@
     "default_audience": "beginners",
     "default_style": "faceless educational",
     "target_duration_minutes": 8,
-    "ideas_per_run": 5
+    "ideas_per_run": 5,
+    "research_source": "auto",
+    "youtube_max_results": 12,
+    "youtube_comments_per_video": 4,
+    "manual_research_brief": {
+      "topic_context": "",
+      "preferred_niche": "auto",
+      "lock_preferred_niche": false,
+      "language": "auto",
+      "content_type": "both",
+      "target_age": "general",
+      "avoid_kids_content": true,
+      "include_keywords": [],
+      "must_include_keywords": [],
+      "exclude_keywords": [],
+      "hard_exclude_keywords": [],
+      "seed_videos": [],
+      "seed_channels": [],
+      "favor": [],
+      "avoid": [],
+      "fact_check_strictness": "normal"
+    }
   },
   "models": {
     "default_provider": "template",

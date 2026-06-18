@@ -53,7 +53,12 @@ class Workspace:
     def new_project_dir(self, topic: str) -> Path:
         """Create a timestamped project folder for a topic."""
         self.ensure()
-        path = self.projects / f"{timestamp()}_{slugify(topic)}"
+        base = self.projects / f"{timestamp()}_{slugify(topic)}"
+        path = base
+        suffix = 2
+        while path.exists():
+            path = Path(f"{base}_{suffix}")
+            suffix += 1
         path.mkdir(parents=True, exist_ok=True)
         return path
 
@@ -73,4 +78,3 @@ def write_text(path: Path, content: str) -> Path:
     with path.open("w", encoding="utf-8") as file:
         file.write(content)
     return path
-
